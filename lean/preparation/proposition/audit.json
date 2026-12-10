@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The all-zero prescribed tuple selects the all-zero ambient board. Empty top strata and leading zero slots are retained. The parameter m=1 gives the zero second argument of gauss and impossible totals remain valid inputs to the stated equality.",
+      "clause": "fixed-rectangle",
+      "conclusion": "Fintype.card of the exact level-number fiber, cast to integers, equals count (m - 1) n on the reversed list with initial state n. The guarded Gaussian coefficient and the complete state sum match the frozen displayed recurrences.",
+      "definitions": "Board n (m*n) gives weakly increasing bottom-aligned columns with heights from zero through m*n. For the zero-based bottom level p, levelTotal sums the number of columns occupied at each of the m row coordinates m*p+j.",
+      "dependencies": "The local Board, levelTotal and count definitions provide the types and right-hand side. The pinned source2023_count has exactly this equation for all n and applies after introducing the source hypothesis n>0.",
+      "hypotheses": "The positive parameters match the 2023 ambient rectangle. The subtype predicate imposes exact agreement at every level. The only restrictions on input boards are the Ferrers shape and rectangle bounds.",
+      "nonvacuity": "At m=n=2, (0,2) and (1,1) are distinct permitted column tuples with the same top-down level totals (0,2), demonstrating a realized fiber with multiple boards under the full ambient conventions.",
+      "quantifiers": "For all natural m and n with 0 < m and 0 < n, the clause treats every function Fin n → ℕ as top-down prescribed data. Both parameter positivity assumptions precede the universal data quantifier.",
+      "scope_and_credit": "This is Kenneth Barrese’s fixed-rectangle question at §2.2 p. 4 and §5 p. 8 of arXiv:2312.10855v1. Theorem 4 supplies the original level-number factorization. The finite counting recurrence is the fixed TrureTuring solution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positivity test is vacuous for c=[]. There the empty shape is the sole preimage and count on [] returns one. A zero entry in a nonempty list cannot occur in a trimmed output, giving an empty fiber and a zero count.",
+      "clause": "normalized-all-width",
+      "conclusion": "The Nat.card of the exact normalized fiber, cast to integers, equals the count on c.reverse from state c.reverse.getD 0 0 when every entry is positive, and equals zero otherwise. The first bottom-up total supplies the width bound.",
+      "definitions": "PositiveColumns is the type of weakly increasing positive-height lists, allowing the empty list. columnLevel counts cells. Nat.find determines the first zero level and lOperator reverses the preceding sequence of nonempty totals.",
+      "dependencies": "The local firstZero uses the same Nat.find construction as the fixed operator. Its zero-level witness is a proposition proof. The pinned lOperator_count gives the same Nat.card equation after unfolding the local definitions.",
+      "hypotheses": "The sole parameter condition is 0 < m. The carrier fixes the lower-right shape convention by omitting leading zero padding. The equality lOperator m b = c specifies the full fiber across this carrier.",
+      "nonvacuity": "With m=2, the normalized column lists [2] and [1,1] both map to the one-entry list [2]. Each represents a different board and the bound U=2 includes both possible widths.",
+      "quantifiers": "For every positive natural m the conclusion ranges over every finite list c of naturals. Arbitrary width belongs to the board carrier and the expression tests entry positivity after quantifying over c.",
+      "scope_and_credit": "The archive quotes the 2015 §6.2 question by Barrese, Loehr, Remmel and Sagan for a singleton image C and records Definition 4 and §4.1. Allowing every c includes those images, with an explicit empty-board extension. The recurrence equality is credited to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f06190adf17e9d79725c4299da0fa577deed721e449d8370da3ca66d430b6be4",
+  "repository": "lean4human/L4H-20261209-233710-998F-BarresePrescribedOrderedLevelEnumeration",
+  "reviewer_operation": "site-review-54wJaWGeAp7oIzWn5CRPonm3-0E-aXHD6swET7yFClU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The two source clauses cover both displayed cardinality assertions of the frozen README. The first carries the Gaussian, transfer and list recurrences, checked against Target.lean lines 51–71 and used in both conjuncts. The second covers the normalized operator equality, derived width bound, positivity branch and empty extension. The definitions and assumptions at README line 26 apply to both. The 2023 questions about placement partitions and signed cancellation and the 2015 whole-class count have their own source coordinates and are separate from the frozen target.",
+  "source_digest": "6a89fbb1225d98481890bdaa963b83412a188875abe078cbb7097a41ca1fcdc5",
+  "target_id": "proposition"
+}

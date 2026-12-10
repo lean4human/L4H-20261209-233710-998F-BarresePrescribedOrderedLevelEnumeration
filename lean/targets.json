@@ -24,6 +24,30 @@
           "value": "高斯多项式递推给出具有指定有序层格数的不同 Ferrers 棋盘数目，量化了层格数因式分解所丢失的棋盘信息，并能计算指定单例像对应的规范化纤维大小。"
         }
       },
+      "review": {
+        "boundary_cases": "A zero fixed column or empty top layer still occupies an ambient position. In the normalized case the empty list has one preimage and a zero entry makes a list impossible. The case m=1 uses Gaussian parameter zero.",
+        "correspondence": {
+          "conclusion": "The fixed count is the recurrence at width and initial state n on the reverse of l. The normalized count uses the reverse of c and its first entry as both width and starting state in the positive case, with a default bound of zero for the empty list. A list containing zero has count zero.",
+          "correspondence": "Lean uses Fin.rev for the fixed contrast in level indexing and List.reverse for the trimmed operator. The definition of gauss uses natural subtraction, transition computes the guarded coefficient, and count sums over every state from zero through U.",
+          "definitions": "A fixed board is an ambient monotone column tuple. An arbitrary-width normalized board is a sorted list of positive heights. Both level maps count literal cells and the normalized operator takes the nonempty prefix in bottom order and reverses it.",
+          "hypotheses": "The fixed case has positive natural m and n with n prescribed natural entries. The normalized case has positive natural m and arbitrary natural list c. Positivity of every entry of c is tested on the right side of the equality.",
+          "reviewer": "site-review-54wJaWGeAp7oIzWn5CRPonm3-0E-aXHD6swET7yFClU",
+          "scope": "The two conjuncts cover the fixed-ambient and normalized versions of prescribed ordered level counting. The latter includes every nonempty singleton image from the archived 2015 question and explicitly extends the operator to the empty board. The whole rook-equivalence class and the two weighted-placement questions are distinct.",
+          "source_statement": "The 2023 source asks for all Ferrers boards having precisely a given ordered list of level numbers in §2.2 on p. 4 and repeats it in §5 on p. 8. The supplied archive records the earlier normalized singleton-image fiber question from the 2015 source in §6.2 on p. 21."
+        },
+        "dependencies": "The frozen Lean target imports Mathlib and defines both carriers, level maps and the recurrence locally. The proposed proof imports the two pinned TrureTuring modules and relies on their terminal cardinality statements.",
+        "domains": "The fixed carrier is a finite subtype of monotone functions from Fin n to Fin (m*n+1). The normalized carrier uses finite lists with no width parameter. A nonempty realized list bounds width by its last element and height by m times its length.",
+        "evidence": {
+          "audit_sha256": "7c93657ed21b5163f37d4875fb05abac772afe601e625cd0f44d91afb16fce78",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f06190adf17e9d79725c4299da0fa577deed721e449d8370da3ca66d430b6be4"
+        },
+        "nonvacuity": "For m=n=2, the padded boards (0,2) and (1,1) both have the top-down list (0,2). On removing ambient zero padding, the corresponding positive lists [2] and [1,1] both have normalized output [2].",
+        "preparer": "site-publication-2b4c24bfb517fb6efbe889ab185a1e7c45c82d4a",
+        "reviewer": "site-review-54wJaWGeAp7oIzWn5CRPonm3-0E-aXHD6swET7yFClU",
+        "source_sha256": "6a89fbb1225d98481890bdaa963b83412a188875abe078cbb7097a41ca1fcdc5",
+        "target_digest": "92417829fac0ad1cf5224a4fa29648e6b1fe8fe71011169b031d09f3a48f740f"
+      },
       "source": {
         "authors": [
           "Kenneth Barrese",
@@ -37,7 +61,7 @@
         "revision": "2b4c24bfb517fb6efbe889ab185a1e7c45c82d4a",
         "sha256": "6a89fbb1225d98481890bdaa963b83412a188875abe078cbb7097a41ca1fcdc5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "92417829fac0ad1cf5224a4fa29648e6b1fe8fe71011169b031d09f3a48f740f"
     }
   }
