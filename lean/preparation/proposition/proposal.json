@@ -1,0 +1,84 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $m,n$ be positive integers. In an $mn$-row, $n$-column rectangle, a Ferrers board is specified by the heights $0\\le b_1\\le\\cdots\\le b_n\\le mn$ of its bottom-aligned columns. The levels are successive blocks of $m$ rows starting at the bottom. Given any prescribed list $l=(l_1,\\ldots,l_n)$ of nonnegative integers, where $l_j$ counts the cells in the $j$-th level from the top, determine the number of distinct Ferrers boards with exactly these ordered level totals.\n\nEstablish the following finite recurrence for this number. For nonnegative integers $N,k$, define the Gaussian polynomials in $q$ by $G(N,0)=1$, $G(0,k+1)=0$, and\n$$G(N+1,k+1)=G(N,k+1)+q^{\\max(N-k,0)}G(N,k).$$\nFor a width bound $U\\ge0$, a level total $h\\ge0$ and states $0\\le u,v\\le U$, put\n$$T_h(u,v)=\\begin{cases}[q^{h-mv}]G(u-v+m-1,m-1),&v\\le u,\\ mv\\le h,\\\\0,&\\text{otherwise}.\\end{cases}$$\nHere $[q^d]$ denotes coefficient extraction. Write $F_{m,U}$ for the recurrence\n$$F_{m,U}([],u)=1,\\qquad F_{m,U}(h::s,u)=\\sum_{v=0}^{U}T_h(u,v)F_{m,U}(s,v),$$\nwhere $h::s$ is the list with first entry $h$ and remaining entries $s$. The claimed count in the fixed rectangle is\n$$F_{m,n}((l_n,\\ldots,l_1),n).$$",
+      "id": "fixed-rectangle",
+      "lean_fragment": "  (∀ (m n : ℕ), 0 < m → 0 < n → ∀ (l : Fin n → ℕ),\n    (Fintype.card {b : BarreseOrderedLevelCount.Board n (m * n) //\n      ∀ p : Fin n, BarreseOrderedLevelCount.levelTotal b p = l p.rev} : ℤ) =\n      BarreseOrderedLevelCount.count (m - 1) n (List.ofFn (fun p => l p.rev))\n        ⟨n, Nat.lt_succ_self n⟩) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Also establish the corresponding formula for the earlier normalized all-width formulation of the same prescribed-level counting problem. A shape is represented by its weakly increasing list of positive column heights, allowing the empty list. The operator $\\ell_m$ sends a shape to its list of nonempty level totals from top to bottom. For every positive integer $m$ and every list $c$ of nonnegative integers, let $a$ be the reverse of $c$ and let $U$ be the first entry of $a$, with $U=0$ for the empty list. Show that the number of normalized shapes $B$ satisfying $\\ell_m(B)=c$ is\n$$\\begin{cases}F_{m,U}(a,U),&\\text{all entries of }c\\text{ are positive},\\\\0,&\\text{otherwise}.\\end{cases}$$\nThis covers every nonempty singleton target in the earlier question. The formula also assigns a count to infeasible data and extends the operator to the empty board by $\\ell_m(\\varnothing)=[]$.",
+      "id": "normalized-all-width",
+      "lean_fragment": "  (∀ (m : ℕ), 0 < m → ∀ (c : List ℕ),\n    (Nat.card {b : BarreseOrderedLevelCount.PositiveColumns //\n      BarreseOrderedLevelCount.lOperator m b = c} : ℤ) =\n      if (∀ x ∈ c, 0 < x) then\n        BarreseOrderedLevelCount.count (m - 1) (c.reverse.getD 0 0) c.reverse\n          ⟨c.reverse.getD 0 0, Nat.lt_succ_self _⟩\n      else 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2b4c24bfb517fb6efbe889ab185a1e7c45c82d4a",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition identifies both fiber cardinalities with a finite Gaussian coefficient recurrence. It retains every ambient slot in the 2023 formulation and derives a width bound from the trimmed input in the normalized formulation.",
+      "credit": "Kenneth Barrese poses the fixed-rectangle question in 2023. The earlier singleton-image question is by Kenneth Barrese, Nicholas Loehr, Jeffrey Remmel and Bruce E. Sagan. The Gaussian count is attributed to the two fixed TrureTuring declarations cited in the publication request.",
+      "motivation": "Barrese's level-number factorization uses an ordered record of cell totals and loses information about the shapes. Counting the boards in a single fiber measures precisely what the record leaves undetermined.",
+      "statement": "Let $m,n$ be positive integers. In an $mn$-row, $n$-column rectangle, a Ferrers board is specified by the heights $0\\le b_1\\le\\cdots\\le b_n\\le mn$ of its bottom-aligned columns. The levels are successive blocks of $m$ rows starting at the bottom. Given any prescribed list $l=(l_1,\\ldots,l_n)$ of nonnegative integers, where $l_j$ counts the cells in the $j$-th level from the top, determine the number of distinct Ferrers boards with exactly these ordered level totals.\n\nEstablish the following finite recurrence for this number. For nonnegative integers $N,k$, define the Gaussian polynomials in $q$ by $G(N,0)=1$, $G(0,k+1)=0$, and\n$$G(N+1,k+1)=G(N,k+1)+q^{\\max(N-k,0)}G(N,k).$$\nFor a width bound $U\\ge0$, a level total $h\\ge0$ and states $0\\le u,v\\le U$, put\n$$T_h(u,v)=\\begin{cases}[q^{h-mv}]G(u-v+m-1,m-1),&v\\le u,\\ mv\\le h,\\\\0,&\\text{otherwise}.\\end{cases}$$\nHere $[q^d]$ denotes coefficient extraction. Write $F_{m,U}$ for the recurrence\n$$F_{m,U}([],u)=1,\\qquad F_{m,U}(h::s,u)=\\sum_{v=0}^{U}T_h(u,v)F_{m,U}(s,v),$$\nwhere $h::s$ is the list with first entry $h$ and remaining entries $s$. The claimed count in the fixed rectangle is\n$$F_{m,n}((l_n,\\ldots,l_1),n).$$\n\nAlso establish the corresponding formula for the earlier normalized all-width formulation of the same prescribed-level counting problem. A shape is represented by its weakly increasing list of positive column heights, allowing the empty list. The operator $\\ell_m$ sends a shape to its list of nonempty level totals from top to bottom. For every positive integer $m$ and every list $c$ of nonnegative integers, let $a$ be the reverse of $c$ and let $U$ be the first entry of $a$, with $U=0$ for the empty list. Show that the number of normalized shapes $B$ satisfying $\\ell_m(B)=c$ is\n$$\\begin{cases}F_{m,U}(a,U),&\\text{all entries of }c\\text{ are positive},\\\\0,&\\text{otherwise}.\\end{cases}$$\nThis covers every nonempty singleton target in the earlier question. The formula also assigns a count to infeasible data and extends the operator to the empty board by $\\ell_m(\\varnothing)=[]$.",
+      "title": "Counting Ferrers boards with prescribed ordered level numbers (Barrese, §2.2 and §5)"
+    },
+    "zh": {
+      "contribution": "冻结命题用高斯多项式的系数定义有限递推，分别求固定矩形中的棋盘数及任意宽度规范化形状的等值纤维大小。前者保留全部槽位，后者由输入的底层格数导出宽度上界。",
+      "credit": "Kenneth Barrese 于 2023 年提出固定矩形的计数问题。较早的单例像计数问题由 Kenneth Barrese、Nicholas Loehr、Jeffrey Remmel 和 Bruce E. Sagan 共同提出。递推计数解答归于发布请求所列的两个固定版 TrureTuring 声明。",
+      "motivation": "Barrese 的层格数因式分解使用从上到下的有序格数，其中每层的总数仍可能对应多个形状。计算一个指定格数列表的等值纤维，能量化这一记录留下的棋盘不确定性。",
+      "statement": "设 $m,n$ 为正整数。在一个有 $mn$ 行、$n$ 列的矩形中，Ferrers 棋盘由底端对齐的列高 $0\\le b_1\\le\\cdots\\le b_n\\le mn$ 确定。从底端起每连续 $m$ 行构成一层。给定任意非负整数列表 $l=(l_1,\\ldots,l_n)$，其中 $l_j$ 指定从上向下第 $j$ 层的格子数。求恰好具有这些有序层格数的不同 Ferrers 棋盘的数目。\n\n证明该数目可由如下有限递推计算。对非负整数 $N,k$，定义关于 $q$ 的高斯多项式 $G(N,0)=1$、$G(0,k+1)=0$，以及\n$$G(N+1,k+1)=G(N,k+1)+q^{\\max(N-k,0)}G(N,k).$$\n给定宽度上界 $U\\ge0$、层格数 $h\\ge0$ 及状态 $0\\le u,v\\le U$，令\n$$T_h(u,v)=\\begin{cases}[q^{h-mv}]G(u-v+m-1,m-1),&v\\le u,\\ mv\\le h,\\\\0,&\\text{其他情形}.\\end{cases}$$\n这里 $[q^d]$ 表示取系数。定义递推\n$$F_{m,U}([],u)=1,\\qquad F_{m,U}(h::s,u)=\\sum_{v=0}^{U}T_h(u,v)F_{m,U}(s,v),$$\n其中 $h::s$ 表示首项为 $h$、其余项构成列表 $s$ 的列表。固定矩形中的棋盘数应为\n$$F_{m,n}((l_n,\\ldots,l_1),n).$$\n\n同时证明这一指定层格数计数问题在早期任意宽度的规范化表述中的对应公式。以弱递增的正整数列高列表表示棋盘形状，允许空列表。算子 $\\ell_m$ 将棋盘映为从上到下的非空层格数列表。对每个正整数 $m$ 与每个非负整数列表 $c$，令 $a$ 为 $c$ 的反序，令 $U$ 为 $a$ 的首项，空列表时取 $U=0$。证明满足 $\\ell_m(B)=c$ 的规范化棋盘 $B$ 的数目为\n$$\\begin{cases}F_{m,U}(a,U),&c\\text{ 的各项均为正数},\\\\0,&\\text{其他情形}.\\end{cases}$$\n这覆盖了早期问题中的每个非空单例棋盘目标。公式也适用于不可实现的数据，并通过 $\\ell_m(\\varnothing)=[]$ 将算子扩展至空棋盘。",
+      "title": "具有指定有序层格数的 Ferrers 棋盘计数（Barrese，第 2.2、5 节）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-233710-998F-BarresePrescribedOrderedLevelEnumeration",
+  "review_scope": {
+    "boundary_cases": "A zero fixed column or empty top layer still occupies an ambient position. In the normalized case the empty list has one preimage and a zero entry makes a list impossible. The case m=1 uses Gaussian parameter zero.",
+    "correspondence": {
+      "conclusion": "The fixed count is the recurrence at width and initial state n on the reverse of l. The normalized count uses the reverse of c and its first entry as both width and starting state in the positive case, with a default bound of zero for the empty list. A list containing zero has count zero.",
+      "correspondence": "Lean uses Fin.rev for the fixed contrast in level indexing and List.reverse for the trimmed operator. The definition of gauss uses natural subtraction, transition computes the guarded coefficient, and count sums over every state from zero through U.",
+      "definitions": "A fixed board is an ambient monotone column tuple. An arbitrary-width normalized board is a sorted list of positive heights. Both level maps count literal cells and the normalized operator takes the nonempty prefix in bottom order and reverses it.",
+      "hypotheses": "The fixed case has positive natural m and n with n prescribed natural entries. The normalized case has positive natural m and arbitrary natural list c. Positivity of every entry of c is tested on the right side of the equality.",
+      "reviewer": "site-review-54wJaWGeAp7oIzWn5CRPonm3-0E-aXHD6swET7yFClU",
+      "scope": "The two conjuncts cover the fixed-ambient and normalized versions of prescribed ordered level counting. The latter includes every nonempty singleton image from the archived 2015 question and explicitly extends the operator to the empty board. The whole rook-equivalence class and the two weighted-placement questions are distinct.",
+      "source_statement": "The 2023 source asks for all Ferrers boards having precisely a given ordered list of level numbers in §2.2 on p. 4 and repeats it in §5 on p. 8. The supplied archive records the earlier normalized singleton-image fiber question from the 2015 source in §6.2 on p. 21."
+    },
+    "dependencies": "The frozen Lean target imports Mathlib and defines both carriers, level maps and the recurrence locally. The proposed proof imports the two pinned TrureTuring modules and relies on their terminal cardinality statements.",
+    "domains": "The fixed carrier is a finite subtype of monotone functions from Fin n to Fin (m*n+1). The normalized carrier uses finite lists with no width parameter. A nonempty realized list bounds width by its last element and height by m times its length.",
+    "nonvacuity": "For m=n=2, the padded boards (0,2) and (1,1) both have the top-down list (0,2). On removing ambient zero padding, the corresponding positive lists [2] and [1,1] both have normalized output [2].",
+    "preparer": "site-publication-2b4c24bfb517fb6efbe889ab185a1e7c45c82d4a",
+    "reviewer": "site-review-54wJaWGeAp7oIzWn5CRPonm3-0E-aXHD6swET7yFClU",
+    "source_sha256": "6a89fbb1225d98481890bdaa963b83412a188875abe078cbb7097a41ca1fcdc5",
+    "target_digest": "92417829fac0ad1cf5224a4fa29648e6b1fe8fe71011169b031d09f3a48f740f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kenneth Barrese",
+      "Nicholas Loehr",
+      "Jeffrey Remmel",
+      "Bruce E. Sagan"
+    ],
+    "locator": "arXiv:2312.10855v1, §2.2, p. 4, final paragraph after Theorem 4, repeated as the first question in §5, p. 8. Earlier all-width formulation in arXiv:1508.05944v1, §6.2, p. 21, using Definition 4 of §2.2 and the §4.1 normalization.",
+    "path": "README.md",
+    "prior_credit": "Kenneth Barrese poses the fixed-ambient count in 2023, extending the earlier prescribed-operator-fiber question of Kenneth Barrese, Nicholas Loehr, Jeffrey Remmel and Bruce E. Sagan. The factorization recalled as Theorem 4 of the 2023 paper uses the ordered level totals but leaves their enumeration open. The two cited fixed TrureTuring declarations give the complete Gaussian recurrence count in the respective source conventions.",
+    "revision": "2b4c24bfb517fb6efbe889ab185a1e7c45c82d4a",
+    "sha256": "6a89fbb1225d98481890bdaa963b83412a188875abe078cbb7097a41ca1fcdc5"
+  },
+  "source_digest": "6a89fbb1225d98481890bdaa963b83412a188875abe078cbb7097a41ca1fcdc5",
+  "sources": {
+    "README.md": {
+      "sha256": "6a89fbb1225d98481890bdaa963b83412a188875abe078cbb7097a41ca1fcdc5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Source column heights from left to right, with all ambient zero columns retained. -/\nabbrev BarreseOrderedLevelCount.Board (U H : ℕ) :=\n  {b : Fin U → Fin (H + 1) // Monotone b}\n\n/-- The cell count in a zero-based level indexed from the bottom. -/\nnoncomputable def BarreseOrderedLevelCount.levelTotal {m U t : ℕ}\n    (b : BarreseOrderedLevelCount.Board U (m * t)) (p : Fin t) : ℕ :=\n  ∑ j : Fin m, Fintype.card {i : Fin U // m * p.val + j.val < (b.val i).val}\n\n/-- A normalized board of arbitrary width has positive weakly increasing column heights. -/\nabbrev BarreseOrderedLevelCount.PositiveColumns :=\n  {b : List ℕ // b.SortedLE ∧ ∀ x ∈ b, 0 < x}\n\n/-- Literal occupied cells of an arbitrary normalized board at level p. -/\nnoncomputable def BarreseOrderedLevelCount.columnLevel (m : ℕ)\n    (b : BarreseOrderedLevelCount.PositiveColumns) (p : ℕ) : ℕ :=\n  ∑ j : Fin m, Fintype.card {i : Fin b.val.length // m * p + j.val < b.val[i.val]}\n\nprivate theorem BarreseOrderedLevelCount.zero_exists (m : ℕ)\n    (b : BarreseOrderedLevelCount.PositiveColumns) :\n    ∃ p, BarreseOrderedLevelCount.columnLevel m b p = 0 := by\n  by_cases hm : m = 0\n  · subst m\n    exact ⟨0, by simp [BarreseOrderedLevelCount.columnLevel]⟩\n  refine ⟨b.val.sum, ?_⟩\n  unfold BarreseOrderedLevelCount.columnLevel\n  apply Finset.sum_eq_zero\n  intro j _\n  apply Nat.eq_zero_of_not_pos\n  intro hj\n  obtain ⟨⟨i, hi⟩⟩ := Fintype.card_pos_iff.mp hj\n  have hheight : b.val[i.val] ≤ b.val.sum := List.le_sum_of_mem (List.getElem_mem i.isLt)\n  have hscale : b.val.sum ≤ m * b.val.sum := by\n    simpa using Nat.mul_le_mul_right b.val.sum (show 1 ≤ m by omega)\n  omega\n\nnoncomputable def BarreseOrderedLevelCount.firstZero (m : ℕ)\n    (b : BarreseOrderedLevelCount.PositiveColumns) : ℕ :=\n  Nat.find (BarreseOrderedLevelCount.zero_exists m b)\n\n/-- List of nonempty level totals in top-to-bottom order, extended to the empty board. -/\nnoncomputable def BarreseOrderedLevelCount.lOperator (m : ℕ)\n    (b : BarreseOrderedLevelCount.PositiveColumns) : List ℕ :=\n  (List.ofFn (fun p : Fin (BarreseOrderedLevelCount.firstZero m b) =>\n    BarreseOrderedLevelCount.columnLevel m b p.val)).reverse\n\n/-- Gaussian polynomials via the q-Pascal recurrence. -/\nnoncomputable def BarreseOrderedLevelCount.gauss : ℕ → ℕ → Polynomial ℤ\n  | _, 0 => 1\n  | 0, _ + 1 => 0\n  | a + 1, b + 1 =>\n    BarreseOrderedLevelCount.gauss a (b + 1) +\n      Polynomial.X ^ (a - b) * BarreseOrderedLevelCount.gauss a b\n\n/-- Transfer weight for a level with r + 1 rows. -/\nnoncomputable def BarreseOrderedLevelCount.transition (r U a : ℕ)\n    (u v : Fin (U + 1)) : ℤ :=\n  if v.val ≤ u.val ∧ (r + 1) * v.val ≤ a then\n    (BarreseOrderedLevelCount.gauss (u.val - v.val + r) r).coeff (a - (r + 1) * v.val)\n  else 0\n\n/-- The finite recurrence acts on level totals read from the bottom. -/\nnoncomputable def BarreseOrderedLevelCount.count (r U : ℕ) : List ℕ → Fin (U + 1) → ℤ\n  | [], _ => 1\n  | a :: as, u => ∑ v : Fin (U + 1),\n      BarreseOrderedLevelCount.transition r U a u v *\n        BarreseOrderedLevelCount.count r U as v\n\n/-- Prescribed ordered level totals in both the fixed ambient and normalized all-width conventions. -/\ndef wishpool_target_prop : Prop :=\n  (∀ (m n : ℕ), 0 < m → 0 < n → ∀ (l : Fin n → ℕ),\n    (Fintype.card {b : BarreseOrderedLevelCount.Board n (m * n) //\n      ∀ p : Fin n, BarreseOrderedLevelCount.levelTotal b p = l p.rev} : ℤ) =\n      BarreseOrderedLevelCount.count (m - 1) n (List.ofFn (fun p => l p.rev))\n        ⟨n, Nat.lt_succ_self n⟩) ∧\n  (∀ (m : ℕ), 0 < m → ∀ (c : List ℕ),\n    (Nat.card {b : BarreseOrderedLevelCount.PositiveColumns //\n      BarreseOrderedLevelCount.lOperator m b = c} : ℤ) =\n      if (∀ x ∈ c, 0 < x) then\n        BarreseOrderedLevelCount.count (m - 1) (c.reverse.getD 0 0) c.reverse\n          ⟨c.reverse.getD 0 0, Nat.lt_succ_self _⟩\n      else 0)\n",
+    "state": "preparing",
+    "target_digest": "92417829fac0ad1cf5224a4fa29648e6b1fe8fe71011169b031d09f3a48f740f"
+  },
+  "target_id": "proposition"
+}
